@@ -253,3 +253,108 @@
   .profile { display: none; }
   .topbar-logout { font-size: 10px; }
 }
+:root {
+  font-size: 16px;
+  color: #242124;
+  background: #fff;
+  --ink: #242124;
+  --muted: #706a70;
+  --line: #eee9ed;
+  --green: #c53678;
+  --green-dark: #a62c64;
+}
+
+body { color: var(--ink); background: #fff; }
+::selection { background: #f8dce9; }
+.sidebar, .topbar, .panel, .summary-card, .count-card, .goal-card,
+.expense-popover-card { background-color: #fff; border-color: var(--line); }
+.sidebar { width: 252px; flex-basis: 252px; padding-top: 32px; }
+.brand { font-size: 22px; margin-bottom: 40px; }
+.brand-mark { background: #c53678; }
+.brand-light, .calendar-icon, .text-link { color: #c53678; }
+.nav-label, .eyebrow { color: #706a70; font-size: 12px; }
+.nav-item { height: 48px; color: #554e54; font-size: 16px; border-radius: 10px; }
+.nav-item.active { color: #a62c64; background: #fbedf3; }
+.profile b { font-size: 14px; }
+.profile small { font-size: 12px; }
+.avatar { background: #fbedf3; color: #a62c64; font-size: 14px; }
+.topbar { height: 72px; }
+.breadcrumb, .topbar-right { color: #706a70; font-size: 14px; }
+.page-content { padding-top: 40px; }
+.page-heading h1 { font-size: clamp(30px, 3.4vw, 40px); letter-spacing: -1.2px; }
+.period-pill, .calendar-controls { color: #554e54; font-size: 14px; }
+.summary-card { background: #fff8f6; border-color: #ffddd5; }
+.card-label { color: #706a70; font-size: 12px; }
+.summary-icon, .add-symbol { color: #ff5841; background: #fff0ed; }
+.activity-icon { color: #c53678; background: #fbedf3; }
+.summary-value { color: #242124; font-size: clamp(32px, 4vw, 42px); }
+.summary-caption, .summary-foot, .text-link { font-size: 14px; }
+.summary-foot-dot, .status-dot { background: #ff5841; }
+.summary-rule { background: #f3d8d2; }
+.summary-decoration i { background: #ffb2a5; }
+.count-value { font-size: 38px; }
+.panel-heading { min-height: 78px; padding: 18px 22px; }
+.panel-heading h2 { font-size: 19px; }
+.panel-heading p { margin: 4px 0 0; color: #706a70; font-size: 14px; }
+.count-pill { background: #fbedf3; color: #a62c64; font-size: 12px; }
+.transaction-row { min-height: 76px; }
+.transaction-info b, .transaction-amount { font-size: 15px; }
+.transaction-info span { font-size: 13px; }
+.category-icon { background: #fff0ed; color: #d74c3b; }
+.category-transport, .category-shopping, .category-bills, .category-health,
+.category-entertainment, .category-other { background: #fbedf3; color: #a62c64; }
+.empty-state { font-size: 14px; }
+.empty-state b { font-size: 16px; }
+.expense-form { gap: 17px; padding: 20px 22px 22px; }
+.expense-form label, .goal-contribution-form label { color: #554e54; font-size: 14px; }
+.expense-form input, .expense-form select, .expense-form textarea,
+.goal-contribution-form input { font-size: 15px; border-color: #e6dfe4; }
+.expense-form input, .expense-form select { height: 44px; }
+.entry-tabs { background: #f8f4f6; }
+.entry-tabs button { height: 38px; font-size: 14px; color: #706a70; }
+.entry-tabs button.selected { color: #a62c64; }
+.submit-button { min-height: 46px; background: #c53678; font-size: 15px; }
+.submit-button:hover:not(:disabled), .goal-contribution-form button:hover { background: #a62c64; }
+.expense-form input:focus, .expense-form select:focus, .expense-form textarea:focus { border-color: #c53678; box-shadow: 0 0 0 3px #fbedf3; }
+.privacy-note, .success-message { font-size: 13px; }
+.calendar-controls b { font-size: 15px; }
+.calendar-controls button { min-width: 36px; height: 36px; font-size: 16px; border-color: var(--line); }
+.calendar-controls .calendar-today { font-size: 13px; }
+.calendar-weekday, .calendar-day-number { font-size: 13px; }
+.calendar-day-count { font-size: 12px; }
+.calendar-heat-0 { background: #fff0ed; color: #78433c; }
+.calendar-heat-1 { background: #ffd2c9; color: #71392f; }
+.calendar-heat-2 { background: #ff9b89; color: #54241d; }
+.calendar-heat-3 { background: #ff715c; color: #fff; }
+.calendar-heat-4 { background: #c53678; color: #fff; }
+.calendar-legend { font-size: 12px; }
+.month-activity-summary > b { color: #c53678; font-size: 34px; }
+.month-activity-date, .month-activity-description, .month-activity-row > b { font-size: 13px; }
+.goal-card-heading h3 { font-size: 17px; }
+.goal-card-heading p, .goal-amounts, .goal-remaining { font-size: 13px; }
+.goal-percent { color: #c53678; font-size: 14px; }
+.goal-progress-fill { background: linear-gradient(90deg, #ff8d78, #c53678); }
+.goal-contribution-form input, .goal-contribution-form button { height: 40px; font-size: 14px; }
+.goal-contribution-form button { background: #c53678; }
+.auth-shell { background: #fff8f6; }
+.auth-card { border-color: var(--line); border-radius: 12px; box-shadow: 0 14px 40px #3c1d2b0d; }
+.auth-card h1 { font-size: 30px; }
+.auth-subtitle, .auth-switch { font-size: 15px; }
+.alert { font-size: 14px; }
+.calendar-empty { font-size: 14px; }
+.expense-popover-heading h2 { font-size: 19px; }
+.expense-popover-heading p { font-size: 13px; }
+
+@media (max-width: 640px) {
+  .sidebar { height: auto; min-height: 64px; }
+  .brand { font-size: 20px; }
+  .workspace-tabs .nav-item { font-size: 13px; }
+  .page-heading h1 { font-size: 30px; }
+  .period-pill { font-size: 12px; }
+  .summary-card, .count-card { padding: 16px 12px; }
+  .card-label { font-size: 11px; }
+  .summary-value { font-size: 28px; }
+  .summary-caption { font-size: 12px; }
+  .summary-foot { font-size: 11px; }
+  .calendar-day-number { font-size: 12px; }
+}

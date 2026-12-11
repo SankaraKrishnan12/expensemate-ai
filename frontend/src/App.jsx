@@ -415,9 +415,7 @@ function App() {
           <span className="brand-mark">e</span>
           <span>expense<span className="brand-light">mate</span></span>
         </a>
-        <div className="eyebrow">PERSONAL FINANCE</div>
         <h1>{authMode === 'signup' ? 'Create your account' : 'Welcome back'}</h1>
-        <p className="auth-subtitle">{authMode === 'signup' ? 'Sign up to start managing your expenses and savings goals.' : 'Log in to continue to your workspace.'}</p>
         <form className="expense-form auth-form" onSubmit={submitAuth}>
           {authMode === 'signup' && <label>Your name
             <input autoComplete="name" value={authForm.name} onChange={(event) => setAuthForm((current) => ({ ...current, name: event.target.value }))} maxLength="120" required />
@@ -455,26 +453,19 @@ function App() {
           <button type="button" role="tab" aria-selected={activeTab === 'goals'} className={`nav-item${activeTab === 'goals' ? ' active' : ''}`} onClick={() => setActiveTab('goals')}>Goals</button>
           <button type="button" role="tab" aria-selected={activeTab === 'transactions'} className={`nav-item${activeTab === 'transactions' ? ' active' : ''}`} onClick={() => setActiveTab('transactions')}>Transactions</button>
         </nav>
-        <div className="sidebar-bottom">
-          <div className="tip-icon">✦</div>
-          <p className="tip-title">Small steps add up.</p>
-          <p className="tip-copy">Keep track of today, feel clearer about tomorrow.</p>
-        </div>
         <div className="profile"><div className="avatar">{authUser.name.slice(0, 1).toUpperCase()}</div><div className="profile-details"><b>{authUser.name}</b><small>{authUser.email}</small></div></div>
       </aside>
 
       <main id="top" className="main-content">
         <header className="topbar">
           <div className="breadcrumb">Workspace <span>/</span> {activeTab[0].toUpperCase() + activeTab.slice(1)}</div>
-          <div className="topbar-right"><span className="status-dot" /> Your finances, at a glance <button className="topbar-logout" type="button" onClick={logOut}>Log out</button></div>
+          <div className="topbar-right"><button className="topbar-logout" type="button" onClick={logOut}>Log out</button></div>
         </header>
 
         <section id="overview" className="page-content">
           <div className="page-heading">
             <div>
-              <div className="eyebrow">PERSONAL FINANCE</div>
-              <h1>{activeTab === 'calendar' ? 'Your spending, day by day.' : activeTab === 'goals' ? 'Save toward something.' : activeTab === 'transactions' ? 'Your transactions.' : 'Your money, in focus.'}</h1>
-              <p className="subheading">{activeTab === 'calendar' ? 'Explore your expense activity by date.' : activeTab === 'goals' ? 'Set a target and watch your savings grow.' : activeTab === 'transactions' ? 'Review your spending history.' : 'A clear picture of where it’s going.'}</p>
+              <h1>{activeTab === 'calendar' ? 'Calendar' : activeTab === 'goals' ? 'Savings goals' : activeTab === 'transactions' ? 'Transactions' : 'Overview'}</h1>
             </div>
             <div className="period-pill"><span className="calendar-icon">▦</span>{activeTab === 'calendar' ? calendarMonthName : monthName}</div>
           </div>
@@ -501,7 +492,7 @@ function App() {
 
           {activeTab === 'goals' && <div className="goals-layout">
             <section className="panel goals-list-panel">
-              <div className="panel-heading"><div><h2>Your savings goals</h2><p>Progress updates as you add savings</p></div><span className="count-pill">{goals.length} goals</span></div>
+              <div className="panel-heading"><div><h2>Your savings goals</h2></div><span className="count-pill">{goals.length} goals</span></div>
               {goalsErrorMessage ? <div className="calendar-empty" role="alert">{goalsErrorMessage}</div> : goalsLoading ? (
                 <div className="empty-state">Loading your goals...</div>
               ) : goals.length ? (
@@ -533,7 +524,7 @@ function App() {
             </section>
 
             <section className="panel goal-form-panel">
-              <div className="panel-heading"><div><h2>Create a goal</h2><p>Give your savings a clear target</p></div><span className="add-symbol">+</span></div>
+              <div className="panel-heading"><div><h2>Create a goal</h2></div><span className="add-symbol">+</span></div>
               <form className="expense-form" onSubmit={createGoal}>
                 <label>Goal name
                   <input value={goalForm.name} onChange={(event) => setGoalForm((current) => ({ ...current, name: event.target.value }))} placeholder="e.g. New laptop" maxLength="120" required />
@@ -558,7 +549,7 @@ function App() {
 
           {activeTab === 'calendar' && <div className="calendar-layout"><section id="calendar" className="panel calendar-panel">
             <div className="panel-heading calendar-heading">
-              <div><h2>Expense calendar</h2><p>More color means more expenses that day</p></div>
+              <div><h2>Expense calendar</h2></div>
               <div className="calendar-controls">
                 <button type="button" aria-label="Previous month" onClick={() => setCalendarMonth((month) => new Date(month.getFullYear(), month.getMonth() - 1, 1))}>?</button>
                 <b>{calendarMonthName}</b>
@@ -610,7 +601,7 @@ function App() {
             )}
           </section>
           <aside className="panel month-activity-panel">
-            <div className="panel-heading"><div><h2>Month at a glance</h2><p>{calendarMonthName}</p></div></div>
+            <div className="panel-heading"><div><h2>Month at a glance</h2></div></div>
             <div className="month-activity-summary">
               <span className="card-label">EXPENSE ENTRIES</span>
               <b>{calendarLoading ? '—' : calendarExpenses.length}</b>
@@ -670,7 +661,7 @@ function App() {
           {(activeTab === 'overview' || activeTab === 'transactions') && <div className="content-grid">
             <section id="transactions" className="panel transactions-panel">
               <div className="panel-heading">
-                <div><h2>{activeTab === 'transactions' ? 'All transactions' : 'Recent transactions'}</h2><p>{activeTab === 'transactions' ? 'Your full spending history' : 'Your latest spending activity'}</p></div>
+                <div><h2>{activeTab === 'transactions' ? 'All transactions' : 'Recent transactions'}</h2></div>
                 <span className="count-pill">{activeTab === 'transactions' ? `${visibleTransactions.length} shown` : `${expenses.length} shown`}</span>
               </div>
               {activeTab === 'transactions' && transactionsError ? (
@@ -693,7 +684,7 @@ function App() {
             </section>
 
             <section className="panel add-panel">
-              <div className="panel-heading add-heading"><div><div className="eyebrow">QUICK ENTRY</div><h2>Add an expense</h2><p>Keep the details simple. You can add more later.</p></div><span className="add-symbol">＋</span></div>
+              <div className="panel-heading add-heading"><div><h2>Add an expense</h2></div><span className="add-symbol">+</span></div>
               <div className="entry-tabs" role="tablist" aria-label="Expense entry method">
                 <button type="button" role="tab" aria-selected={entryMode === 'describe'} className={entryMode === 'describe' ? 'selected' : ''} onClick={() => { setEntryMode('describe'); setNotice('') }}>Describe it</button>
                 <button type="button" role="tab" aria-selected={entryMode === 'manual'} className={entryMode === 'manual' ? 'selected' : ''} onClick={() => { setEntryMode('manual'); setNotice('') }}>Manual entry</button>
@@ -729,7 +720,6 @@ function App() {
               )}
             </section>
           </div>}
-          <footer className="footer-note"><span>✦</span> One expense at a time. You’re doing great.</footer>
         </section>
       </main>
     </div>
