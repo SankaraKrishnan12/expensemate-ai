@@ -205,4 +205,3 @@ export const handler = async (event) => {
   }
 }
 
-export const config = { path: '/api/v1/*' }
